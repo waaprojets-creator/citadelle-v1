@@ -1,0 +1,18 @@
+name: Heartbeat
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping HF Space
+        run: |
+          if [ -z "${{ secrets.HF_SPACE_URL }}" ]; then
+            echo "HF_SPACE_URL secret not set, skipping"
+            exit 0
+          fi
+          curl -fsSL "${{ secrets.HF_SPACE_URL }}/health" || echo "Space unreachable"

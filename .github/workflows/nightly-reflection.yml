@@ -1,0 +1,19 @@
+name: Nightly Reflection Trigger
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger reflection endpoint
+        run: |
+          if [ -z "${{ secrets.HF_SPACE_URL }}" ]; then
+            echo "HF_SPACE_URL secret not set, skipping"
+            exit 0
+          fi
+          curl -fsSL "${{ secrets.HF_SPACE_URL }}/health" || true
+          echo "Internal APScheduler handles the actual reflection."
